@@ -1,18 +1,170 @@
-body {
-    margin: 0;
-} 
+/* Каркас страницы */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-button {
+body {
+  margin: 0;
+  font-family: 'Smythe', system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  background: #e3ecff; /* как фон фигмы */
+}
+
+#container {
+  width: 375px;
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Хедер */
+header {
+  height: 167px;        /* подгони по макету */
+  color: #fff;
+  padding: 24px 24px 18px;
+  background-image: url('/images/header.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Список блюд */
+.menu {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.menu-dish {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.emoji {
+  font-size: 32px;
+}
+
+.menu-dish-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1; /* растягиваем текст, чтобы кнопка ушла вправо */
+}
+
+.ingredients {
+  font-size: 12px;
+  color: #8b8b8b;
+}
+
+.price {
+  font-size: 14px;
+}
+
+/* Кнопка с плюсиком: */
+
+.btn-add,
+.btn-remove {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #dedede;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  all: unset;
-  box-sizing: border-box;
   cursor: pointer;
 }
 
-button svg {
-  width: 20px;
-  height: 20px;
+.btn-add svg,
+.btn-remove svg {
+  width: 16px;
+  height: 16px;
   pointer-events: none;
+}
+
+/* Order-блок внизу */
+
+/* Сделай, чтобы он прижимался к низу, когда есть заказ: */
+
+.order {
+  margin-top: auto;   /* пушим вниз */
+  padding: 24px;
+  border-top: 1px solid #dedede;
+}
+
+.order-dish,
+.order-dish-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.order-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+/* order btns */
+
+.order .btn-add,
+.order .btn-reduce,
+.btn-remove-dish {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #dedede;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.order-dish-controls,
+.btn-remove {
+  margin: 0 0 0 auto;
+}
+
+.order .btn-add svg,
+.order .btn-reduce svg {
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.btn-remove-dish svg {
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+/* Внутри уже можешь дальше флексами раскидать позиции + total. */
+
+/* Модалка оплаты */
+.card {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-detail {
+  background: #fff;
+  padding: 24px;
+  border-radius: 4px;
+  width: calc(100% - 48px);
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
