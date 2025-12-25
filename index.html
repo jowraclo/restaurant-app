@@ -4,12 +4,23 @@
        <link rel="stylesheet" href="index.css">
        <link rel="preconnect" href="https://fonts.googleapis.com">
        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-       <link href="https://fonts.googleapis.com/css2?family=Smythe&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+       <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&?family=Smythe&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
        <title>Jimmy's Diner</title>
        <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
     <body>
-        <div class="container" id="container"></div>
+        <div class="flex-container" id="flex-container">
+            <header>
+                <h1>Jimmy's Diner</h1>
+                <p>The best burgers and pizzas in town.</p>
+            </header>
+            <main>
+                <section class="menu" id="menu"></section>
+                <section class="order hidden" id="order"></section>
+                <section class="checkout hidden" id="checkout"></section>
+                <section class="order-complete hidden" id="order-complete"></section>
+            </main>
+        </div>
 	<script src="index.js" type="module"></script>
     </body>
 </html>

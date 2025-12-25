@@ -1,10 +1,14 @@
 import { menuArray } from "./data.js";
 
-const container = document.getElementById('container')
-let menu
-let order
+const menu = document.getElementById('menu')
+const order = document.getElementById('order')
+const checkout = document.getElementById('checkout')
+const orderComplete = document.getElementById('order-complete')
 const cart = []
 
+function clearHtmlTag(htmlTag) {
+    htmlTag.innerHTML = ""
+}
 
 function getDishState(id) {
     id = Number(id)
@@ -16,15 +20,6 @@ function getDishState(id) {
 
 const diner = {
     renderMenu() {
-        container.innerHTML = `
-            <header>
-                <h1>Jimmy's Diner</h1>
-                <p class="subtitle">The best burgers and pizzas in town</p>
-            </header>
-            <div class="menu" id="menu"></div>
-        `
-        menu = document.getElementById('menu')
-
         menu.innerHTML = menuArray.map(({name, ingredients, id, price, emoji}) => {
                 return `
                     <div class="menu-dish">
@@ -46,16 +41,12 @@ const diner = {
 
     order: {
         render() {
-            if(!document.getElementById('order')){
-                container.innerHTML += `<div class="order" id="order"></div>`
-            }
+            clearHtmlTag(orderComplete)
 
-            if(document.getElementById('order-complete')){
-                document.getElementById('order-complete').remove()
-            }
-
-            order = document.getElementById('order')
-
+            order.classList.remove("hidden")
+            
+            orderComplete.classList.add("hidden")
+            
             order.innerHTML = `
                 <div class="order-header">    
                     <h2>Your order</h2>
@@ -69,12 +60,12 @@ const diner = {
                 return `
                     <div class="order-dish">
                         <p>${name}</p>
+                        <p>${price * qty}$</p>
                         <button class="btn-remove-dish" data-dish-remove="${id}">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                             </svg>
                         </button>
-                        <p>${price * qty}$</p>
                         <div class="order-dish-controls">
                             <button class="btn-add" data-dish-add="${id}">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -91,13 +82,14 @@ const diner = {
                     </div>
                 `
             }).join('') + `
-            <p>Total Price: ${cart.reduce((total, dish) => total + dish.price * dish.qty, 0)}$</p>
-            <button id="btn-renderCardInputModal">Complete order</button>`
+            <p class="total-price">Total Price: <span>${cart.reduce((total, dish) => total + dish.price * dish.qty, 0)}$</span></p>
+            <button class="btn-renderCheckout" id="btn-renderCheckout">Complete order</button>`
         },
         
         remove() {
             cart.length = 0
-            document.getElementById('order').remove()
+            clearHtmlTag(order)
+            order.classList.add("hidden")
         },
 
         dish: {
@@ -127,7 +119,7 @@ const diner = {
                 }
 
                 if(cart.length === 0){
-                    document.getElementById('order').remove()
+                    diner.order.remove()
                 }else{
                     diner.order.render()
                 }
@@ -139,66 +131,60 @@ const diner = {
                 cart.splice(dishIndex, 1)
                 
                 if(cart.length === 0){
-                    document.getElementById('order').remove()
+                    diner.order.remove()
                 }else{
                     diner.order.render()
                 }
             },
         },
 
-         renderCardInputModal() {
-            if(document.getElementById('card')){
-                document.getElementById('card').remove()
-            }
-            container.innerHTML += `
-                <div id="card">
-                    <h2>Enter card detail</h2>
-                    <form id="card-detail">
-                        <input 
-                            type="text" 
-                            name="name"
-                            aria-label="Enter your name" 
-                            placeholder="Enter your name"
-                            required
-                        />
-                        <input 
-                            type="text" 
-                            name="number" 
-                            aria-label="Enter your card number"
-                            placeholder="Enter card number"
-                            inputmode="numeric"
-                            maxlength="12"
-                            minlength="12"
-                            required
-                        />
-                        <input 
-                            type="text" 
-                            name="cvv"
-                            aria-label="Enter your CVV" 
-                            placeholder="Enter CVV" 
-                            maxlength="3"
-                            inputmode="numeric"
-                            pattern="[0-9]{3}"
-                            required
-                        />
-                        <button type="submit" id="pay">Pay</button>
-                    </form>
-                </div>
+         renderCheckout() {
+            clearHtmlTag(orderComplete)
+            checkout.classList.remove("hidden")
+            checkout.classList.add("modal")
+            
+            checkout.innerHTML = `
+                <h2>Enter card details</h2>
+                <form class="card-details" id="card-details">
+                    <input 
+                        type="text" 
+                        name="name"
+                        aria-label="Enter your name" 
+                        placeholder="Enter your name"
+                        required
+                    />
+                    <input 
+                        type="text" 
+                        name="number" 
+                        aria-label="Enter your card number"
+                        placeholder="Enter card number"
+                        inputmode="numeric"
+                        maxlength="12"
+                        minlength="12"
+                        required
+                    />
+                    <input 
+                        type="text" 
+                        name="cvv"
+                        aria-label="Enter your CVV" 
+                        placeholder="Enter CVV" 
+                        maxlength="3"
+                        inputmode="numeric"
+                        pattern="[0-9]{3}"
+                        required
+                    />
+                    <button type="submit" id="pay">Pay</button>
+                </form>
             `
         },
 
         complete(e) {
             e.preventDefault()
 
-            const cardDetail = document.getElementById('card-detail')
-            const cardFormData = new FormData(cardDetail)
-            let orderComplete = document.getElementById('order-complete')
+            orderComplete.classList.remove("hidden")
 
-            if(!orderComplete){
-                orderComplete = document.createElement('div')
-                orderComplete.id = 'order-complete'
-                container.appendChild(orderComplete)
-            }
+            const cardDetails = document.getElementById('card-details')
+            const cardFormData = new FormData(cardDetails)
 
             orderComplete.innerHTML = `
                 <p>Thanks, ${cardFormData.get('name')}! Your order is on its way!</p>
@@ -206,7 +192,9 @@ const diner = {
             
             diner.order.remove()
 
-            document.getElementById('card').remove()
+            clearHtmlTag(checkout)
+            checkout.classList.remove("modal")
+            checkout.classList.add("hidden")
         }
     }
 }
@@ -214,19 +202,24 @@ const diner = {
 diner.renderMenu()
 
 document.addEventListener('click', (e) => {
-    if(e.target.dataset.dishAdd){
-        diner.order.dish.add(e.target.dataset.dishAdd)
-    }else if(e.target.dataset.dishReduce){
-        diner.order.dish.reduce(e.target.dataset.dishReduce)
-    }else if(e.target.dataset.dishRemove){
-        diner.order.dish.remove(e.target.dataset.dishRemove)
-    }else if(e.target.id === 'btn-remove'){
+    const addBtn = e.target.closest('[data-dish-add]')
+    const reduceBtn = e.target.closest('[data-dish-reduce]')
+    const removeDishBtn = e.target.closest('[data-dish-remove]')
+    if (addBtn) {
+        diner.order.dish.add(addBtn.dataset.dishAdd)
+    } else if (reduceBtn) {
+        diner.order.dish.reduce(reduceBtn.dataset.dishReduce)
+    } else if (removeDishBtn) {
+        diner.order.dish.remove(removeDishBtn.dataset.dishRemove)
+    } else if (e.target.closest('#btn-remove')) {
         diner.order.remove()
-    }else if(e.target.id === 'btn-renderCardInputModal'){
-        diner.order.renderCardInputModal()
+    } else if (e.target.closest('#btn-renderCheckout')) {
+        diner.order.renderCheckout()
     }
 })
 
 document.addEventListener('submit', (e) => {
+  if (e.target.id === 'card-details') {
     diner.order.complete(e)
+  }
 })

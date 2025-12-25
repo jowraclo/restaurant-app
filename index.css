@@ -1,170 +1,237 @@
-/* Каркас страницы */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+*, 
+*::before, 
+*::after { 
+    box-sizing: border-box; 
 }
 
 body {
-  margin: 0;
-  font-family: 'Smythe', system-ui, sans-serif;
-  display: flex;
-  justify-content: center;
-  background: #e3ecff; /* как фон фигмы */
+    margin: 0;
+    padding: 0;
+    font-family: "Smythe", system-ui, sans-serif;
 }
 
-#container {
-  width: 375px;
-  min-height: 100vh;
-  background: #fff;
-  display: flex;
-  flex-direction: column;
+.flex-container {
+    display: flex; 
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-/* Хедер */
+main{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+    background-color: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* header segment */
 header {
-  height: 167px;        /* подгони по макету */
-  color: #fff;
-  padding: 24px 24px 18px;
-  background-image: url('/images/header.png');
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+    padding: 2em;
+    color: #FFFFFF;
+    background-image: url('/images/header.png');
+    background-size: cover;
 }
 
-/* Список блюд */
+h1,
+header p {
+    margin: 0;
+    font-weight: normal;
+}
+
+/* menu segment */
+.menu,
+.menu-dish-info{
+    display: flex;
+    flex-direction: column;
+}
+
 .menu {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+    flex: 1;
+    padding: 2em;
 }
 
 .menu-dish {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+    border-bottom: 1px solid #D2D2D2;
 }
 
 .emoji {
-  font-size: 32px;
+    font-size: 4em;
 }
 
-.menu-dish-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1; /* растягиваем текст, чтобы кнопка ушла вправо */
+.menu-dish-info{
+    font-size: 1.2rem;
 }
 
 .ingredients {
-  font-size: 12px;
-  color: #8b8b8b;
+    font-size: 0.8rem;
+    color: #8B8B8B;
 }
 
 .price {
-  font-size: 14px;
+    font-size: 1rem;
 }
 
-/* Кнопка с плюсиком: */
-
-.btn-add,
-.btn-remove {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid #dedede;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+.menu .btn-add { 
+    margin: 0 0 0 auto;
+    border-radius: 50%; 
+    border: 1px solid #DEDEDE;
+    background-color: #FFFFFF;
 }
 
-.btn-add svg,
-.btn-remove svg {
-  width: 16px;
-  height: 16px;
-  pointer-events: none;
+.menu svg {
+    width: 1em;
+    height: 1.8em;
+    display: block;
 }
 
-/* Order-блок внизу */
-
-/* Сделай, чтобы он прижимался к низу, когда есть заказ: */
-
+/* order segment */
 .order {
-  margin-top: auto;   /* пушим вниз */
-  padding: 24px;
-  border-top: 1px solid #dedede;
+    margin: auto 0 0 0;
+    padding: 0 2em 2em 2em;
+}
+
+.order-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-remove {
+    margin: 0 0.8em 0 auto; 
+    border: none;
+    background-color: #FFFFFF;
+}
+
+.btn-remove svg {
+    width: 2em;
+    height: 3.6em;
+    display: block;
 }
 
 .order-dish,
 .order-dish-controls {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
 }
 
-.order-header {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+.order-dish {
+    gap: 0.5em;
 }
-
-/* order btns */
-
-.order .btn-add,
-.order .btn-reduce,
 .btn-remove-dish {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid #dedede;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.order-dish-controls,
-.btn-remove {
-  margin: 0 0 0 auto;
-}
-
-.order .btn-add svg,
-.order .btn-reduce svg {
-  width: 12px;
-  height: 12px;
-  pointer-events: none;
+    border-radius: 50%; 
+    border: 1px solid #DEDEDE;
+    background-color: #FFFFFF;
 }
 
 .btn-remove-dish svg {
-  width: 24px;
-  height: 24px;
-  pointer-events: none;
+    width: 1em;
+    height: 1.8em;
+    display: block;
 }
 
-/* Внутри уже можешь дальше флексами раскидать позиции + total. */
-
-/* Модалка оплаты */
-.card {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.order-dish-controls {
+    margin: 0 0 0 auto;
+    border:  1px solid #DEDEDE;
+    border-radius: 12px;
+    height: 1.8em;
 }
 
-.card-detail {
-  background: #fff;
-  padding: 24px;
-  border-radius: 4px;
-  width: calc(100% - 48px);
-  max-width: 340px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.order-dish-controls button {  
+    border: none;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+}
+
+.order-dish-controls svg {
+    width: 1em;
+    height: 1.8em;
+    display: block;
+}
+
+.total-price {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-top: 1px solid #393333;
+}
+
+.btn-renderCheckout {
+    color: #FFFFFF;
+    background-color: #16DB99;
+    border: none;
+    border-radius: 4px;
+    height: 3.75em;
+    width: 100%;
+}
+
+/* checkout segment */
+.modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+}
+
+.checkout {
+    font-size: clamp(0.5rem, (4.5vw + 0.1rem), 2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #FFFFFF;
+    height: 20em;
+    width: 15em;
+    border-radius: 4px;
+    box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.5);
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 1em;
+    margin: 0;
+    width: 100%;
+}
+
+.card-details input,
+.card-details button {
+    height: 2.875em;
+    border-radius: 4px;
+}
+
+.card-details input {
+    border: 1px solid #757575;
+    padding: 1em;
+}
+
+.card-details button {
+    color: #FFFFFF;
+    background-color: #16DB99;
+    border: none;
+}
+
+/* order-complete segment */
+
+.order-complete {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 2em 2em 50vh 2em;
+    padding: 2em;
+    font-weight: 500;
+    color: #065F46;
+    background-color: #ECFDF5;
 }
